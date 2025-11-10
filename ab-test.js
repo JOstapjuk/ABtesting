@@ -8,7 +8,7 @@ function määraVariant() {
     
     if (!variant) {
         // Juhuslikult vali variant A või B (50% tõenäosus)
-        variant = Math.random() < 0.5 ? 'A' : 'B';
+        variant = Math.random() < 0.33 ? 'A' : 'B', 'C';
         localStorage.setItem('abTestVariant', variant);
     }
     
@@ -62,10 +62,16 @@ if (window.location.pathname.includes('index.html') || window.location.pathname 
             startBtn.addEventListener('click', function() {
                 const variant = määraVariant();
                 // Suuna kasutaja õigele testi lehele
-                if (variant === 'A') {
-                    window.location.href = 'test-a.html';
-                } else {
-                    window.location.href = 'test-b.html';
+                switch (määraVariant()) {
+                    case 'A':
+                        window.location.href = 'test-a.html';
+                        break;
+                    case 'B':
+                        window.location.href = 'test-b.html';
+                        break;
+                    case 'C':
+                        window.location.href = 'test-c.html';
+                        break;
                 }
             });
         }
@@ -73,7 +79,12 @@ if (window.location.pathname.includes('index.html') || window.location.pathname 
 }
 
 // Testi lehtede loogika
-if (window.location.pathname.includes('test-a.html') || window.location.pathname.includes('test-b.html')) {
+// Testi lehtede loogika
+if (
+    window.location.pathname.includes('test-a.html') ||
+    window.location.pathname.includes('test-b.html') ||
+    window.location.pathname.includes('test-c.html')
+) {
     document.addEventListener('DOMContentLoaded', function() {
         const testButton = document.getElementById('testButton');
         const countDisplay = document.getElementById('count');
